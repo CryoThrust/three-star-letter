@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>三颗星的生日信</title>
+<style>
+*{box-sizing:border-box}
+body{min-height:100svh;margin:0;display:grid;place-items:center;color:#fff4db;background:radial-gradient(ellipse at 50% 89%,#755175,#292745 62%,#151e38);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+main{width:min(460px,100%);text-align:center;padding:32px 18px}
+h1{font:700 clamp(30px,8vw,40px)/1.4 "Songti SC",serif;margin:8px 0}
+small{color:#ffd9a4;letter-spacing:4px}
+p{margin:5px 0}
+button,textarea{font:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation;color:inherit;background:transparent;padding:10px 17px;border-radius:14px}
+button:focus-visible,textarea:focus-visible{outline:3px solid #ffbd72}
+.sky{position:relative;aspect-ratio:1.12;margin:16px 0}
+svg{display:block;width:100%;height:auto}
+.star{width:22%;position:absolute;top:25%;left:9%;padding:0;color:#443f60;transition:transform .35s}
+.star:nth-of-type(2){top:2%;left:39%}
+.star:nth-of-type(3){left:69%}
+.star[aria-pressed=true]{color:#ffe380;filter:drop-shadow(0 0 12px #ffc55b99);transform:translateY(-5px) rotate(10deg)}
+.star:active{transform:scale(.88)}
+#note{position:absolute;inset:5% 3%;background:repeating-linear-gradient(transparent 0 32px,#bc8f6320 32px 33px),#fff6db;color:#613934;border-radius:15px;box-shadow:0 15px 40px #1005216b;transform:rotate(-2deg);padding:18px;overflow:auto;align-content:center}
+#note b{font-size:23px;color:#b14258}
+#message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:33px}
+#status{color:#ffe4ad}
+details{margin-top:14px;border-top:1px solid #ffffff38;padding-top:15px}
+summary{cursor:pointer;padding:8px}
+textarea{width:100%;padding:10px 15px;resize:vertical;margin:12px auto;color:#4f3043;border:0;border-radius:12px;background:#fffaee}
+.primary{background:#ffdd94;color:#462b48;font-weight:700}
+#again{border:1px solid #fff3c055;margin-top:12px}
+.hint{font-size:13px;color:#eadcea;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<small>✦　星 空 邮 局　✦</small>
+<h1>三颗星的生日信</h1>
+<p id="prompt">点亮三颗星，拆开写给你的信</p>
+<div class="sky">
+<svg viewBox="0 0 400 350" aria-hidden="true">
+ <defs>
+  <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#ffe3c4"/><stop offset="1" stop-color="#ff968b"/></linearGradient>
+  <path id="spark" d="M0-8 2-2 7 0 2 2 0 8-2 2-7 0-2-2Z" fill="#fff1c2"/>
+  <symbol id="star" viewBox="0 0 100 100">
+   <path d="M44 12Q50 0 56 12L67 32 88 36Q100 38 91 48L76 64 79 86Q80 96 70 91L50 81 30 91Q20 96 21 86L24 64 9 48Q0 38 12 36L33 32Z" fill="currentColor" stroke="#ffdf94" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M39 48v5m22-5v5m-16 6q5 7 10 0" stroke="#6b4432" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+ </defs>
+ <g fill="none" stroke="#ffedbb88" stroke-dasharray="3 6"><path d="M80 130Q200-12 320 130"/></g>
+ <use href="#spark" x="89" y="42"/><use href="#spark" x="342" y="51"/><use href="#spark" x="229" y="134"/>
+ <use href="#spark" x="165" y="111"/><use href="#spark" x="44" y="245"/><use href="#spark" x="356" y="272"/>
+ <ellipse cx="200" cy="327" rx="109" ry="12" fill="#1b14284d"/>
+ <path d="M70 200Q65 188 78 181L185 115Q200 106 215 115L322 181Q335 188 330 200V295Q330 311 314 311H86Q70 311 70 295Z" fill="#c96164"/>
+ <rect x="98" y="154" width="204" height="149" rx="10" fill="#fff1ce"/>
+ <path d="M129 181h99m-99 19h142m-142 19h99" stroke="#d89d78" stroke-width="5" stroke-linecap="round"/>
+ <path d="M70 190 200 256 330 190V297Q330 311 316 311H84Q70 311 70 297Z" fill="url(#paper)"/>
+ <path d="M75 307 188 230Q200 222 212 230L325 307" fill="#ffb29b" stroke="#ef8e80" stroke-width="2"/>
+ <circle cx="200" cy="249" r="26" fill="#b83d57" stroke="#ffdd9f" stroke-width="3"/>
+ <path d="M200 262Q173 242 192 238Q198 237 200 243Q202 237 208 238Q227 242 200 262" fill="#ffe1a1"/>
+</svg>
+<button class="star" aria-label="左边的星星" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#star"/></svg></button>
+<button class="star" aria-label="上面的星星" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#star"/></svg></button>
+<button class="star" aria-label="右边的星星" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#star"/></svg></button>
+<section id="note" tabindex="-1" hidden><b>生日快乐！</b>
+<p id="message">你的愿望我记得。等下一次晴天，我们一起去看海。</p></section>
+</div>
+<p id="status" role="status">已点亮 0 / 3</p>
+<button id="again" hidden>再拆一次</button>
+<details id="editor"><summary>写一封自己的信</summary>
+<label>生日留言（最多 60 字）<textarea maxlength="60" rows="3"></textarea></label>
+<button id="preview">预览</button><button id="save" class="primary">保存生日信</button>
+<p class="hint">下载的 HTML 用浏览器打开。留言以明文保存在文件中，请只发给信任的人。</p>
+</details>
+<noscript>请开启 JavaScript 后点星星。</noscript>
+</main>
+<script>
+const one = selector => document.querySelector(selector)
+const stars = [...document.querySelectorAll('.star')]
+const note = one('#note'), message = one('#message'), statusLine = one('#status')
+
+function display(count) {
+  const opened = count === stars.length
+  note.hidden = !opened
+  one('#again').hidden = !opened
+  one('#prompt').textContent = opened ? '有一封信送到啦' : '点亮三颗星，拆开写给你的信'
+  statusLine.textContent = opened ? '三颗星都亮了' : '已点亮 ' + count + ' / 3'
+  stars.forEach(star => { star.hidden = opened })
+  if (opened) note.focus()
+}
+stars.forEach(star => {
+  star.onclick = () => {
+    star.setAttribute('aria-pressed', 'true')
+    display(stars.filter(item => item.getAttribute('aria-pressed') === 'true').length)
+  }
+})
+one('#again').onclick = () => {
+  stars.forEach(star => star.setAttribute('aria-pressed', 'false'))
+  display(0)
+  stars[0].focus()
+}
+display(stars.filter(item => item.getAttribute('aria-pressed') === 'true').length)
+
+const editor = one('#editor')
+if (editor) {
+  const field = one('textarea')
+  field.value = message.textContent
+  field.oninput = () => field.setCustomValidity('')
+  function update() {
+    const text = field.value.trim()
+    if (!text) {
+      field.setCustomValidity('请先写一句祝福')
+      field.reportValidity()
+      return false
+    }
+    message.textContent = text
+    return true
+  }
+  one('#preview').onclick = () => {
+    if (update()) display(stars.length)
+  }
+  one('#save').onclick = () => {
+    if (!update()) return
+    const copy = document.documentElement.cloneNode(true)
+    copy.querySelector('#editor').remove()
+    copy.querySelectorAll('.star').forEach(item => {
+      item.setAttribute('aria-pressed', 'false')
+      item.hidden = false
+    })
+    copy.querySelector('#note').hidden = true
+    copy.querySelector('#again').hidden = true
+    const html = '<!doctype html>\n' + copy.outerHTML
+    const url = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = '三颗星的生日信.html'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+}
+</script>
+</body>
+</html>
