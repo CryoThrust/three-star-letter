@@ -1,5 +1,7 @@
 # 抖音兴趣卡开发教程 · 从 0 到 1 实现互动生日信
 
+> 这是[《抖音兴趣卡与抖音小站 · 从 0 到 1》](https://github.com/CryoThrust/douyin-interest-card-station)的 **A 路线实战**。第一次做，先[打开第 1 课](https://oakai.asia/rr-card/guide/#first)，再学[把生日信做成兴趣卡](https://oakai.asia/rr-card/guide/#a1)。
+
 「三颗星的生日信」是一套面向初学者的开源交互示例。读者点亮三颗不同的星星后才能拆信。围绕这一条规则，教程分别演示如何导出离线网页、管理交互状态，以及将同一套规则接入抖音卡面组件。
 
 [在线体验](https://oakai.asia/rr-card/guide/letter.html)　·　[下载源码 ZIP](https://github.com/CryoThrust/three-star-letter/archive/refs/heads/main.zip)　·　[平台适配指南](docs/03-douyin.md)　·　[MIT 许可](LICENSE)
