@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一张互动卡</title>
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+    font: 18px/1.7 system-ui, sans-serif; color: #fff1cb; background: #22213f }
+  main { text-align: center; max-width: 24em; padding: 1rem }
+  button { font: inherit; padding: .6em; margin: .1em; cursor: pointer;
+    background: transparent; color: inherit; border: 1px solid; border-radius: 12px }
+  .star { font-size: 2rem; padding: .3em .6em; color: #b3b2cf }
+  .star[aria-pressed=true] { background: #ffe096; color: #402846 }
+</style>
+<main>
+  <h1>点亮三颗星</h1>
+  <button class="star" aria-label="左星" aria-pressed="false">☆</button>
+  <button class="star" aria-label="中星" aria-pressed="false">☆</button>
+  <button class="star" aria-label="右星" aria-pressed="false">☆</button>
+  <p id="count" role="status"></p>
+  <section id="letter" hidden>
+    <p>今天换我帮你占座。靠窗那桌，蛋糕在等你。</p>
+    <button id="again">再拆一次</button>
+  </section>
+</main>
+<script>
+  const stars = [...document.querySelectorAll('.star')]
+  const lit = new Set()
+  function draw() {
+    stars.forEach(star => {
+      star.setAttribute('aria-pressed', String(lit.has(star)))
+      star.textContent = lit.has(star) ? '★' : '☆'
+    })
+    document.querySelector('#count').textContent = `已点亮 ${lit.size} / ${stars.length}`
+    document.querySelector('#letter').hidden = lit.size !== stars.length
+  }
+  stars.forEach(star => star.onclick = () => {
+    lit.add(star)
+    draw()
+  })
+  document.querySelector('#again').onclick = () => {
+    lit.clear()
+    draw()
+    stars[0].focus()
+  }
+  draw()
+</script>
+</html>
